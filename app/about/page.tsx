@@ -8,25 +8,39 @@ export default function About() {
       <Navbar />
 
       <main className="min-h-screen px-6 pt-32 pb-20 max-w-7xl mx-auto">
-        {/* Header dengan gradient accent */}
-        <section className="mb-16 relative">
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-600/10 via-purple-600/10 to-pink-600/10 blur-3xl -z-10"></div>
-          <div className="relative">
-            <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+        {/* Header Section - HANYA BAGIAN INI YANG DIUBAH */}
+        <section className="mb-16">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/10 border border-blue-500/30 rounded-full mb-4">
+              <svg
+                className="w-4 h-4 text-blue-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
+                />
+              </svg>
+              <span className="text-blue-400 text-sm font-medium">
+                About Me
+              </span>
+            </div>
+            <h1 className="text-5xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
               Tentang Saya
             </h1>
-            <div className="h-1 w-24 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full mb-4"></div>
-            <p className="text-xl text-gray-400 leading-relaxed">
-              Profil singkat yang menjelaskan keahlian lintas-disiplin saya —
-              dari pengembangan backend dan Laravel, hingga AI/ML, Computer
-              Vision, UI/UX, dan front-end modern. Fokus pada solusi praktis,
-              desain yang berguna, dan penerapan model AI untuk fitur yang
-              berdampak.
+            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+              Profil singkat yang menjelaskan keahlian lintas-disiplin saya.
+              Fokus pada solusi praktis, desain yang berguna, dan penerapan
+              model AI untuk fitur yang berdampak.
             </p>
           </div>
         </section>
 
-        {/* GRID: ProfileCard kiri, konten kanan */}
+        {/* GRID: ProfileCard kiri, konten kanan - TIDAK DIUBAH */}
         <section className="grid grid-cols-1 lg:grid-cols-4 gap-10 items-start">
           {/* Kolom kiri: profile card - sticky */}
           <div className="lg:col-span-1 lg:sticky lg:top-24">

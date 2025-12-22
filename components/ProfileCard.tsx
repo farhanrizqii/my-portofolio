@@ -1,4 +1,5 @@
 // components/ProfileCard.tsx
+"use client";
 import Image from "next/image";
 
 export default function ProfileCard() {

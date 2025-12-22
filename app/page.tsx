@@ -10,8 +10,6 @@ import {
   Mail,
   ExternalLink,
   Download,
-  Menu,
-  X,
 } from "lucide-react";
 
 export default function Home() {
@@ -48,13 +46,6 @@ export default function Home() {
       gradient: "from-purple-600 to-pink-600",
       link: "/projects",
     },
-    {
-      title: "E-Commerce REST API",
-      desc: "REST API untuk toko online dengan autentikasi JWT, manajemen produk, cart, dan payment gateway integration.",
-      tech: ["Node.js", "Express.js", "MySQL", "JWT"],
-      gradient: "from-green-600 to-emerald-600",
-      link: "/projects",
-    },
   ];
 
   const skills = [
@@ -69,8 +60,8 @@ export default function Home() {
   ];
 
   return (
-    <>
-      {/* Navbar - Sesuai dengan komponen Navbar asli */}
+    <div className="bg-gray-900 min-h-screen">
+      {/* Navbar */}
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
@@ -80,21 +71,15 @@ export default function Home() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            {/* Logo/Brand */}
             <a href="/" className="group flex items-center gap-3 relative z-10">
               <div className="relative">
-                {/* Animated gradient glow */}
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-xl blur-md opacity-70 group-hover:opacity-100 transition-all duration-300 animate-pulse"></div>
-
-                {/* Logo badge */}
                 <div className="relative bg-gradient-to-br from-gray-900 to-gray-800 px-3 py-2 rounded-xl border border-gray-700 group-hover:border-gray-600 transition-all duration-300 shadow-lg">
                   <span className="font-black text-xl bg-gradient-to-br from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
                     FR
                   </span>
                 </div>
               </div>
-
-              {/* Name with gradient on hover */}
               <div className="hidden sm:block">
                 <span className="font-bold text-base lg:text-lg text-white group-hover:bg-gradient-to-r group-hover:from-blue-400 group-hover:to-purple-400 group-hover:bg-clip-text group-hover:text-transparent transition-all duration-300">
                   Farhan Rizqi Ma&apos;ajid
@@ -102,7 +87,6 @@ export default function Home() {
               </div>
             </a>
 
-            {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-1">
               {navLinks.map((link) => {
                 const isActive = link.href === "/";
@@ -112,18 +96,13 @@ export default function Home() {
                     href={link.href}
                     className="relative group px-4 py-2 rounded-xl transition-all duration-300"
                   >
-                    {/* Active background with gradient */}
                     {isActive && (
                       <>
                         <span className="absolute inset-0 bg-gradient-to-br from-blue-600/30 via-purple-600/20 to-pink-600/20 rounded-xl"></span>
                         <span className="absolute inset-0 border border-blue-500/30 rounded-xl"></span>
                       </>
                     )}
-
-                    {/* Hover effect */}
                     <span className="absolute inset-0 bg-gray-800/0 group-hover:bg-gray-800/60 rounded-xl transition-all duration-300"></span>
-
-                    {/* Text */}
                     <span
                       className={`relative z-10 text-sm font-semibold transition-all duration-300 ${
                         isActive
@@ -133,8 +112,6 @@ export default function Home() {
                     >
                       {link.label}
                     </span>
-
-                    {/* Active dot indicator */}
                     {isActive && (
                       <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full shadow-lg shadow-blue-500/50"></span>
                     )}
@@ -143,40 +120,21 @@ export default function Home() {
               })}
             </div>
 
-            {/* CTA Button - Desktop */}
             <div className="hidden md:block">
               <a
                 href="/contact"
                 className="group relative inline-flex items-center gap-2 overflow-hidden px-5 py-2 rounded-lg font-semibold text-sm transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/25"
               >
-                {/* Animated gradient background */}
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600"></div>
-
-                {/* Shine effect */}
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
-
                 <span className="relative z-10 text-white">Hire Me</span>
-                <svg
-                  className="relative z-10 w-4 h-4 text-white group-hover:translate-x-1 transition-transform duration-300"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M17 8l4 4m0 0l-4 4m4-4H3"
-                  />
-                </svg>
+                <ArrowRight className="relative z-10 w-4 h-4 text-white group-hover:translate-x-1 transition-transform duration-300" />
               </a>
             </div>
 
-            {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="md:hidden relative w-11 h-11 rounded-xl border border-gray-700/50 hover:border-gray-600 bg-gray-800/60 hover:bg-gray-800 backdrop-blur-sm transition-all duration-300 hover:scale-105"
-              aria-label="Toggle menu"
             >
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5">
                 <span
@@ -198,7 +156,6 @@ export default function Home() {
             </button>
           </div>
 
-          {/* Mobile Navigation */}
           <div
             className={`md:hidden overflow-hidden transition-all duration-300 ${
               isMenuOpen
@@ -230,29 +187,14 @@ export default function Home() {
                 );
               })}
 
-              {/* Mobile CTA */}
               <a
                 href="/contact"
                 onClick={() => setIsMenuOpen(false)}
                 className="group relative inline-flex items-center justify-center gap-2 w-full overflow-hidden px-4 py-3 mt-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-lg hover:opacity-90 transition-all duration-300 shadow-lg"
               >
-                {/* Shine effect */}
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
-
                 <span className="relative z-10">Hire Me</span>
-                <svg
-                  className="relative z-10 w-4 h-4 group-hover:translate-x-1 transition-transform duration-300"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M17 8l4 4m0 0l-4 4m4-4H3"
-                  />
-                </svg>
+                <ArrowRight className="relative z-10 w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
               </a>
             </div>
           </div>
@@ -261,12 +203,10 @@ export default function Home() {
 
       <main className="min-h-screen px-6 py-20 bg-gradient-to-b from-gray-900 via-black to-gray-900">
         <div className="max-w-7xl mx-auto">
-          {/* Hero Section */}
           <section className="pt-20 pb-16 relative">
             <div className="absolute inset-0 bg-gradient-to-r from-blue-600/10 via-purple-600/10 to-pink-600/10 blur-3xl -z-10"></div>
 
             <div className="relative">
-              {/* Badge */}
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/10 border border-blue-500/30 rounded-full mb-6">
                 <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
                 <span className="text-blue-400 text-sm font-medium">
@@ -274,26 +214,21 @@ export default function Home() {
                 </span>
               </div>
 
-              {/* Main Heading */}
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6">
                 <span className="block text-white mb-2">Halo, saya</span>
                 <span className="block bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-                  Farhan Rizqi 👋
+                  Farhan Rizqi Ma'ajid 👋
                 </span>
               </h1>
 
-              {/* Subtitle */}
               <p className="text-xl md:text-2xl text-gray-400 leading-relaxed max-w-3xl mb-8">
-                <span className="text-white font-semibold">
-                  Back-End Developer
-                </span>{" "}
+                <span className="text-white font-semibold">Web Developer</span>{" "}
                 &{" "}
                 <span className="text-white font-semibold">AI Enthusiast</span>{" "}
                 yang membangun solusi digital dengan memadukan pengembangan web,
                 data processing, dan teknologi kecerdasan buatan.
               </p>
 
-              {/* CTA Buttons */}
               <div className="flex flex-wrap gap-4 mb-12">
                 <a
                   href="#projects"
@@ -311,29 +246,36 @@ export default function Home() {
                 </a>
               </div>
 
-              {/* Social Links */}
               <div className="flex items-center gap-4">
                 <span className="text-sm text-gray-400">Connect with me:</span>
                 <div className="flex gap-3">
-                  {[
-                    { icon: <Github className="w-5 h-5" />, href: "#" },
-                    { icon: <Linkedin className="w-5 h-5" />, href: "#" },
-                    { icon: <Mail className="w-5 h-5" />, href: "#" },
-                  ].map((social, idx) => (
-                    <a
-                      key={idx}
-                      href={social.href}
-                      className="w-10 h-10 bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-gray-600 rounded-lg flex items-center justify-center text-gray-400 hover:text-white transition-all duration-300"
-                    >
-                      {social.icon}
-                    </a>
-                  ))}
+                  <a
+                    href="https://github.com/farhanrizqii"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-gray-600 rounded-lg flex items-center justify-center text-gray-300 hover:text-white transition-all duration-300"
+                  >
+                    <Github className="w-5 h-5" />
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/farhan-rizqi-ma-ajid-b04838287/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-gray-600 rounded-lg flex items-center justify-center text-blue-400 hover:text-blue-300 transition-all duration-300"
+                  >
+                    <Linkedin className="w-5 h-5" />
+                  </a>
+                  <a
+                    href="mailto:farhanrizqi10@gmail.com"
+                    className="w-10 h-10 bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-gray-600 rounded-lg flex items-center justify-center text-gray-300 hover:text-white transition-all duration-300"
+                  >
+                    <Mail className="w-5 h-5" />
+                  </a>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* Skills Section */}
           <section className="mb-16">
             <div className="relative group">
               <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-2xl blur-xl"></div>
@@ -362,7 +304,6 @@ export default function Home() {
             </div>
           </section>
 
-          {/* Featured Projects Section */}
           <section id="projects" className="mb-16">
             <div className="mb-8">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-purple-500/10 border border-purple-500/30 rounded-full mb-4">
@@ -375,19 +316,18 @@ export default function Home() {
                 Proyek Unggulan
               </h2>
               <p className="text-xl text-gray-400 max-w-2xl">
-                Beberapa proyek terbaik yang telah saya kerjakan — dari backend
+                Beberapa proyek terbaik yang telah saya kerjakan — dari Web
                 development hingga AI/ML implementation.
               </p>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-6 md:grid-cols-2">
               {featuredProjects.map((project, idx) => (
                 <div key={idx} className="relative group">
                   <div
                     className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-0 group-hover:opacity-10 rounded-2xl blur-xl transition-opacity duration-300`}
                   ></div>
                   <div className="relative bg-gray-900/80 backdrop-blur-xl border border-gray-700/50 hover:border-gray-600 rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 h-full flex flex-col">
-                    {/* Gradient accent */}
                     <div
                       className={`w-12 h-1 bg-gradient-to-r ${project.gradient} rounded-full mb-4`}
                     ></div>
@@ -399,7 +339,6 @@ export default function Home() {
                       {project.desc}
                     </p>
 
-                    {/* Tech Stack */}
                     <div className="flex flex-wrap gap-2 mb-4">
                       {project.tech.map((tech, techIdx) => (
                         <span
@@ -411,7 +350,6 @@ export default function Home() {
                       ))}
                     </div>
 
-                    {/* Link */}
                     <a
                       href={project.link}
                       className="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 font-medium transition-colors group/link"
@@ -424,7 +362,6 @@ export default function Home() {
               ))}
             </div>
 
-            {/* View All Projects Button */}
             <div className="mt-10 text-center">
               <a
                 href="/projects"
@@ -436,7 +373,6 @@ export default function Home() {
             </div>
           </section>
 
-          {/* CTA Section */}
           <section className="relative overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 rounded-2xl blur-2xl opacity-20"></div>
             <div className="relative bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 border border-gray-700 rounded-2xl p-10 md:p-12 shadow-2xl text-center">
@@ -473,6 +409,6 @@ export default function Home() {
           </section>
         </div>
       </main>
-    </>
+    </div>
   );
 }

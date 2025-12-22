@@ -261,6 +261,136 @@ const aiLongDesc = `
   </div>
 `;
 
+const drowsinessLongDesc = `
+  <div class="space-y-6">
+    <div>
+      <p class="text-lg leading-relaxed">
+        <strong>Driver Drowsiness Detection System</strong> adalah proyek skripsi (Final Thesis) yang saya kembangkan untuk mendeteksi <em>kantuk pengemudi secara real-time</em> menggunakan pendekatan <strong>Computer Vision</strong> dan <strong>Deep Learning</strong> tanpa sensor tambahan.
+      </p>
+      <p class="mt-3 leading-relaxed">
+        Sistem ini memanfaatkan <strong>Eye Aspect Ratio (EAR)</strong> untuk mendeteksi durasi penutupan mata, dikombinasikan dengan <strong>Convolutional Neural Network (CNN)</strong> untuk mengklasifikasikan kondisi mata (terbuka / tertutup) secara lebih akurat dan stabil.
+      </p>
+    </div>
+
+    <div class="border-l-4 border-purple-500 pl-4 bg-gray-800/30 p-4 rounded">
+      <p class="text-sm text-gray-400 italic">
+        Proyek ini dikembangkan sebagai <strong>skripsi Sarjana Teknologi Informasi</strong> dan berfokus pada solusi <strong>non-invasif, real-time, dan low-cost</strong> untuk meningkatkan keselamatan berkendara.
+      </p>
+    </div>
+
+    <div>
+      <h4 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+        <span class="text-purple-400">✦</span> Fitur Utama
+      </h4>
+      <ul class="space-y-2 list-none">
+        <li class="flex gap-3"><span class="text-purple-400 mt-1">•</span><span>Deteksi wajah & mata secara <strong>real-time</strong> menggunakan OpenCV.</span></li>
+        <li class="flex gap-3"><span class="text-purple-400 mt-1">•</span><span>Perhitungan <strong>Eye Aspect Ratio (EAR)</strong> untuk mendeteksi penutupan mata.</span></li>
+        <li class="flex gap-3"><span class="text-purple-400 mt-1">•</span><span>Klasifikasi mata terbuka / tertutup menggunakan <strong>CNN</strong>.</span></li>
+        <li class="flex gap-3"><span class="text-purple-400 mt-1">•</span><span>Trigger peringatan (alarm) jika mata tertutup &lt; ambang EAR dalam beberapa frame berturut-turut.</span></li>
+        <li class="flex gap-3"><span class="text-purple-400 mt-1">•</span><span>Berjalan tanpa sensor fisiologis tambahan (kamera standar).</span></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+        <span class="text-green-400">⚡</span> Peran Saya
+      </h4>
+      <ul class="space-y-2 list-none">
+        <li class="flex gap-3"><span class="text-green-400 mt-1">•</span><span>Merancang <strong>pipeline Computer Vision</strong> untuk deteksi wajah dan mata.</span></li>
+        <li class="flex gap-3"><span class="text-green-400 mt-1">•</span><span>Mengimplementasikan perhitungan <strong>EAR</strong> dan threshold berbasis frame.</span></li>
+        <li class="flex gap-3"><span class="text-green-400 mt-1">•</span><span>Membangun dan melatih <strong>model CNN</strong> (preprocessing, augmentasi, tuning).</span></li>
+        <li class="flex gap-3"><span class="text-green-400 mt-1">•</span><span>Mengintegrasikan model CNN dengan sistem deteksi real-time.</span></li>
+        <li class="flex gap-3"><span class="text-green-400 mt-1">•</span><span>Melakukan evaluasi model (Accuracy, Precision, Recall, F1-score).</span></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+        <span class="text-yellow-400">●</span> Hasil & Evaluasi
+      </h4>
+      <ul class="space-y-2 list-none">
+        <li class="flex gap-3"><span class="text-yellow-400 mt-1">•</span><span>Model CNN mencapai <strong>akurasi tinggi</strong> pada klasifikasi mata terbuka & tertutup.</span></li>
+        <li class="flex gap-3"><span class="text-yellow-400 mt-1">•</span><span>Sistem mampu mendeteksi kantuk secara <strong>real-time</strong> dengan respons cepat.</span></li>
+        <li class="flex gap-3"><span class="text-yellow-400 mt-1">•</span><span>Solusi bersifat <strong>non-invasif</strong> dan dapat diintegrasikan ke berbagai platform.</span></li>
+      </ul>
+    </div>
+
+    <div class="bg-gray-800/50 p-4 rounded-lg border border-gray-700">
+      <h4 class="text-lg font-bold text-white mb-3">Tech Stack</h4>
+      <p class="text-sm text-gray-300">
+        Python, OpenCV, TensorFlow/Keras, CNN, NumPy, Flask (prototype), Tkinter, Computer Vision.
+      </p>
+    </div>
+  </div>
+`;
+
+const mentalHealthChatbotLongDesc = `
+  <div class="space-y-6">
+    <div>
+      <p class="text-lg leading-relaxed">
+        <strong>Sahabatmu.ai</strong> adalah proyek <strong>AI Mental Health Chatbot</strong> yang dikembangkan secara tim dalam program
+        <strong>Advanced Artificial Intelligence (IBM / Infinite Learning)</strong>. Proyek ini bertujuan untuk menyediakan
+        <em>dukungan kesehatan mental yang mudah diakses, anonim, dan tersedia 24/7</em> melalui pendekatan
+        <strong>Natural Language Processing (NLP)</strong> dan <strong>Machine Learning</strong>.
+      </p>
+      <p class="mt-3 leading-relaxed">
+        Chatbot dirancang untuk merespons percakapan seputar kecemasan, stres, dan kesehatan mental secara empatik,
+        sekaligus membantu memberikan dukungan awal dan edukasi tanpa menggantikan peran profesional kesehatan.
+      </p>
+    </div>
+
+    <div class="border-l-4 border-purple-500 pl-4 bg-gray-800/30 p-4 rounded">
+      <p class="text-sm text-gray-400 italic">
+        Proyek ini menargetkan permasalahan nyata: keterbatasan akses layanan kesehatan mental, stigma sosial,
+        serta kebutuhan akan solusi digital yang bersifat <strong>low-cost, scalable, dan non-invasif</strong>.
+      </p>
+    </div>
+
+    <div>
+      <h4 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+        <span class="text-purple-400">✦</span> Fitur Utama
+      </h4>
+      <ul class="space-y-2 list-none">
+        <li class="flex gap-3"><span class="text-purple-400 mt-1">•</span><span>AI chatbot berbasis NLP untuk percakapan kesehatan mental.</span></li>
+        <li class="flex gap-3"><span class="text-purple-400 mt-1">•</span><span>Respons empatik berbasis pola dan klasifikasi intent.</span></li>
+        <li class="flex gap-3"><span class="text-purple-400 mt-1">•</span><span>Mendukung Bahasa Indonesia melalui preprocessing dan translasi dataset.</span></li>
+        <li class="flex gap-3"><span class="text-purple-400 mt-1">•</span><span>Dapat diakses kapan saja melalui antarmuka chatbot berbasis web.</span></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+        <span class="text-green-400">⚡</span> Peran Saya (AI / ML Engineer)
+      </h4>
+      <ul class="space-y-2 list-none">
+        <li class="flex gap-3"><span class="text-green-400 mt-1">•</span><span>Melakukan <strong>NLP preprocessing</strong> (tokenization, lemmatization, encoding) pada dataset percakapan kesehatan mental.</span></li>
+        <li class="flex gap-3"><span class="text-green-400 mt-1">•</span><span>Membangun dan melatih <strong>model Machine Learning (MLP)</strong> menggunakan TensorFlow & Keras.</span></li>
+        <li class="flex gap-3"><span class="text-green-400 mt-1">•</span><span>Melakukan evaluasi performa model (accuracy & loss) untuk memastikan stabilitas prediksi.</span></li>
+        <li class="flex gap-3"><span class="text-green-400 mt-1">•</span><span>Berkolaborasi dalam integrasi model AI ke sistem chatbot berbasis web.</span></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+        <span class="text-yellow-400">●</span> Hasil & Evaluasi
+      </h4>
+      <ul class="space-y-2 list-none">
+        <li class="flex gap-3"><span class="text-yellow-400 mt-1">•</span><span>Model mencapai <strong>akurasi ±88%</strong> pada data pelatihan.</span></li>
+        <li class="flex gap-3"><span class="text-yellow-400 mt-1">•</span><span>Chatbot mampu memberikan respons relevan dan kontekstual pada skenario kesehatan mental umum.</span></li>
+        <li class="flex gap-3"><span class="text-yellow-400 mt-1">•</span><span>Model berhasil dideploy dan diuji pada lingkungan cloud (IBM Cloud).</span></li>
+      </ul>
+    </div>
+
+    <div class="bg-gray-800/50 p-4 rounded-lg border border-gray-700">
+      <h4 class="text-lg font-bold text-white mb-3">Tech Stack</h4>
+      <p class="text-sm text-gray-300">
+        Python, TensorFlow/Keras, Scikit-learn, NLP (NLTK), Machine Learning (MLP),
+        IBM Cloud, Watson Machine Learning, JSON Dataset.
+      </p>
+    </div>
+  </div>
+`;
+
 // DATA PROJECTS
 const projects = [
   {
@@ -281,6 +411,26 @@ const projects = [
     repo: "https://github.com/farhanrizqii/SMART-WASTE-MANAGEMENT-SYSTEM.git",
     live: "#",
     longDesc: aiLongDesc,
+    category: "AI/ML",
+  },
+  {
+    title: "Driver Drowsiness Detection System",
+    desc: "Sistem deteksi kantuk pengemudi berbasis Computer Vision & CNN (Final Thesis).",
+    tech: "Python, OpenCV, CNN, TensorFlow/Keras, Computer Vision",
+    img: "/images/Frame 55.png", // bisa placeholder dulu
+    repo: "https://github.com/farhanrizqii/driver-drowsiness-detection", // opsional
+    live: "#",
+    longDesc: drowsinessLongDesc,
+    category: "AI/ML",
+  },
+  {
+    title: "Mental Health AI Chatbot",
+    desc: "AI chatbot berbasis NLP & Machine Learning untuk dukungan kesehatan mental (Team Project).",
+    tech: "Python, TensorFlow, NLP, Machine Learning, IBM Cloud",
+    img: "/images/Frame 56.png", // bisa placeholder dulu
+    repo: "https://github.com/farhanrizqii/IBM-Academy-Advance-AI---Massive-Project",
+    live: "#",
+    longDesc: mentalHealthChatbotLongDesc,
     category: "AI/ML",
   },
 ];
