@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   ArrowRight,
   Code2,
@@ -10,13 +10,21 @@ import {
   Mail,
   ExternalLink,
   Download,
+  Menu,
+  X,
+  Rocket,
+  Wrench,
+  Bot,
+  Eye,
+  Palette,
+  Circle,
 } from "lucide-react";
 
 export default function Home() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = React.useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
@@ -50,13 +58,25 @@ export default function Home() {
 
   const skills = [
     {
-      name: "Back-End Dev",
-      icon: "🔧",
+      name: " Web Dev",
+      icon: Wrench,
       color: "from-green-500 to-emerald-500",
     },
-    { name: "AI & ML", icon: "🤖", color: "from-purple-500 to-pink-500" },
-    { name: "Computer Vision", icon: "👁️", color: "from-blue-500 to-cyan-500" },
-    { name: "UI/UX Design", icon: "🎨", color: "from-orange-500 to-red-500" },
+    {
+      name: "AI & ML",
+      icon: Bot,
+      color: "from-purple-500 to-pink-500",
+    },
+    {
+      name: "Computer Vision",
+      icon: Eye,
+      color: "from-blue-500 to-cyan-500",
+    },
+    {
+      name: "UI/UX Design",
+      icon: Palette,
+      color: "from-orange-500 to-red-500",
+    },
   ];
 
   return (
@@ -71,6 +91,7 @@ export default function Home() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
+            {/* Logo */}
             <a href="/" className="group flex items-center gap-3 relative z-10">
               <div className="relative">
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-xl blur-md opacity-70 group-hover:opacity-100 transition-all duration-300 animate-pulse"></div>
@@ -82,11 +103,12 @@ export default function Home() {
               </div>
               <div className="hidden sm:block">
                 <span className="font-bold text-base lg:text-lg text-white group-hover:bg-gradient-to-r group-hover:from-blue-400 group-hover:to-purple-400 group-hover:bg-clip-text group-hover:text-transparent transition-all duration-300">
-                  Farhan Rizqi Ma&apos;ajid
+                  Farhan Rizqi Ma'ajid
                 </span>
               </div>
             </a>
 
+            {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-1">
               {navLinks.map((link) => {
                 const isActive = link.href === "/";
@@ -113,13 +135,14 @@ export default function Home() {
                       {link.label}
                     </span>
                     {isActive && (
-                      <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full shadow-lg shadow-blue-500/50"></span>
+                      <Circle className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-1.5 h-1.5 fill-blue-500 text-blue-500" />
                     )}
                   </a>
                 );
               })}
             </div>
 
+            {/* Hire Me Button */}
             <div className="hidden md:block">
               <a
                 href="/contact"
@@ -132,35 +155,24 @@ export default function Home() {
               </a>
             </div>
 
+            {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden relative w-11 h-11 rounded-xl border border-gray-700/50 hover:border-gray-600 bg-gray-800/60 hover:bg-gray-800 backdrop-blur-sm transition-all duration-300 hover:scale-105"
+              className="md:hidden relative w-11 h-11 rounded-xl border border-gray-700/50 hover:border-gray-600 bg-gray-800/60 hover:bg-gray-800 backdrop-blur-sm transition-all duration-300 hover:scale-105 flex items-center justify-center"
+              aria-label="Toggle menu"
             >
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5">
-                <span
-                  className={`w-5 h-0.5 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full transition-all duration-300 ${
-                    isMenuOpen ? "rotate-45 translate-y-2" : ""
-                  }`}
-                ></span>
-                <span
-                  className={`w-5 h-0.5 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full transition-all duration-300 ${
-                    isMenuOpen ? "opacity-0" : ""
-                  }`}
-                ></span>
-                <span
-                  className={`w-5 h-0.5 bg-gradient-to-r from-pink-400 to-blue-400 rounded-full transition-all duration-300 ${
-                    isMenuOpen ? "-rotate-45 -translate-y-2" : ""
-                  }`}
-                ></span>
-              </div>
+              {isMenuOpen ? (
+                <X className="w-5 h-5 text-white" />
+              ) : (
+                <Menu className="w-5 h-5 text-white" />
+              )}
             </button>
           </div>
 
+          {/* Mobile Menu */}
           <div
             className={`md:hidden overflow-hidden transition-all duration-300 ${
-              isMenuOpen
-                ? "max-h-[32rem] opacity-100 mt-4"
-                : "max-h-0 opacity-0"
+              isMenuOpen ? "max-h-96 opacity-100 mt-4" : "max-h-0 opacity-0"
             }`}
           >
             <div className="bg-gradient-to-br from-gray-900/95 to-gray-800/95 backdrop-blur-xl rounded-2xl border border-gray-700/50 p-4 space-y-2 shadow-2xl mb-4">
@@ -180,7 +192,7 @@ export default function Home() {
                     <span className="flex items-center justify-between">
                       {link.label}
                       {isActive && (
-                        <span className="w-2 h-2 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full"></span>
+                        <Circle className="w-2 h-2 fill-blue-500 text-blue-500" />
                       )}
                     </span>
                   </a>
@@ -201,19 +213,23 @@ export default function Home() {
         </div>
       </nav>
 
+      {/* Main Content */}
       <main className="min-h-screen px-6 py-20 bg-gradient-to-b from-gray-900 via-black to-gray-900">
         <div className="max-w-7xl mx-auto">
+          {/* Hero Section */}
           <section className="pt-20 pb-16 relative">
             <div className="absolute inset-0 bg-gradient-to-r from-blue-600/10 via-purple-600/10 to-pink-600/10 blur-3xl -z-10"></div>
 
             <div className="relative">
+              {/* Status Badge */}
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/10 border border-blue-500/30 rounded-full mb-6">
-                <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
+                <Circle className="w-2 h-2 fill-blue-400 text-blue-400 animate-pulse" />
                 <span className="text-blue-400 text-sm font-medium">
                   Available for opportunities
                 </span>
               </div>
 
+              {/* Hero Title */}
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6">
                 <span className="block text-white mb-2">Halo, saya</span>
                 <span className="block bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
@@ -221,6 +237,7 @@ export default function Home() {
                 </span>
               </h1>
 
+              {/* Hero Description */}
               <p className="text-xl md:text-2xl text-gray-400 leading-relaxed max-w-3xl mb-8">
                 <span className="text-white font-semibold">Web Developer</span>{" "}
                 &{" "}
@@ -229,6 +246,7 @@ export default function Home() {
                 data processing, dan teknologi kecerdasan buatan.
               </p>
 
+              {/* CTA Buttons */}
               <div className="flex flex-wrap gap-4 mb-12">
                 <a
                   href="#projects"
@@ -246,6 +264,7 @@ export default function Home() {
                 </a>
               </div>
 
+              {/* Social Links */}
               <div className="flex items-center gap-4">
                 <span className="text-sm text-gray-400">Connect with me:</span>
                 <div className="flex gap-3">
@@ -253,7 +272,7 @@ export default function Home() {
                     href="https://github.com/farhanrizqii"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-gray-600 rounded-lg flex items-center justify-center text-gray-300 hover:text-white transition-all duration-300"
+                    className="w-10 h-10 bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-gray-600 rounded-lg flex items-center justify-center text-gray-300 hover:text-white transition-all duration-300 hover:scale-110"
                   >
                     <Github className="w-5 h-5" />
                   </a>
@@ -261,13 +280,13 @@ export default function Home() {
                     href="https://www.linkedin.com/in/farhan-rizqi-ma-ajid-b04838287/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-gray-600 rounded-lg flex items-center justify-center text-blue-400 hover:text-blue-300 transition-all duration-300"
+                    className="w-10 h-10 bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-gray-600 rounded-lg flex items-center justify-center text-blue-400 hover:text-blue-300 transition-all duration-300 hover:scale-110"
                   >
                     <Linkedin className="w-5 h-5" />
                   </a>
                   <a
                     href="mailto:farhanrizqi10@gmail.com"
-                    className="w-10 h-10 bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-gray-600 rounded-lg flex items-center justify-center text-gray-300 hover:text-white transition-all duration-300"
+                    className="w-10 h-10 bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-gray-600 rounded-lg flex items-center justify-center text-gray-300 hover:text-white transition-all duration-300 hover:scale-110"
                   >
                     <Mail className="w-5 h-5" />
                   </a>
@@ -276,6 +295,7 @@ export default function Home() {
             </div>
           </section>
 
+          {/* Skills Section */}
           <section className="mb-16">
             <div className="relative group">
               <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-2xl blur-xl"></div>
@@ -290,20 +310,30 @@ export default function Home() {
                 </div>
 
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  {skills.map((skill, idx) => (
-                    <div
-                      key={idx}
-                      className="group/card bg-gray-800/50 hover:bg-gray-800/70 border border-gray-700 hover:border-gray-600 rounded-xl p-5 transition-all duration-300 hover:scale-105"
-                    >
-                      <div className="text-3xl mb-3">{skill.icon}</div>
-                      <h3 className="text-white font-semibold">{skill.name}</h3>
-                    </div>
-                  ))}
+                  {skills.map((skill, idx) => {
+                    const IconComponent = skill.icon;
+                    return (
+                      <div
+                        key={idx}
+                        className="group/card bg-gray-800/50 hover:bg-gray-800/70 border border-gray-700 hover:border-gray-600 rounded-xl p-5 transition-all duration-300 hover:scale-105 cursor-pointer"
+                      >
+                        <div
+                          className={`w-12 h-12 bg-gradient-to-br ${skill.color} rounded-lg flex items-center justify-center mb-3`}
+                        >
+                          <IconComponent className="w-6 h-6 text-white" />
+                        </div>
+                        <h3 className="text-white font-semibold">
+                          {skill.name}
+                        </h3>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>
           </section>
 
+          {/* Projects Section */}
           <section id="projects" className="mb-16">
             <div className="mb-8">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-purple-500/10 border border-purple-500/30 rounded-full mb-4">
@@ -373,12 +403,13 @@ export default function Home() {
             </div>
           </section>
 
+          {/* CTA Section */}
           <section className="relative overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 rounded-2xl blur-2xl opacity-20"></div>
             <div className="relative bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 border border-gray-700 rounded-2xl p-10 md:p-12 shadow-2xl text-center">
               <div className="inline-block mb-4">
                 <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-500 rounded-xl flex items-center justify-center mx-auto shadow-lg shadow-purple-500/50">
-                  <span className="text-3xl">🚀</span>
+                  <Rocket className="w-8 h-8 text-white" />
                 </div>
               </div>
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
